@@ -103,26 +103,19 @@ self.addEventListener('install', event => {
   console.log('Service Worker installing with cache:', CACHE_NAME);
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => {
+      .then(async cache => {
         console.log('Caching files:', urlsToCache.length, 'files');
-        // Cache files one by one and report progress
+        const clients = await self.clients.matchAll({ includeUncontrolled: true });
         let cached = 0;
         const progressPromises = urlsToCache.map(url => {
           return cache.add(url)
             .then(() => {
               cached++;
-              // Broadcast progress to all clients immediately (including uncontrolled ones during install)
-              return self.clients.matchAll({ includeUncontrolled: true }).then(clients => {
-                if (clients.length === 0) {
-                    console.log('SW: No clients found to report progress');
-                }
-                clients.forEach(client => {
-                  // console.log('SW: Reporting progress to client', client.id);
-                  client.postMessage({
-                    type: 'SW_CACHE_PROGRESS',
-                    completed: cached,
-                    total: urlsToCache.length
-                  });
+              clients.forEach(client => {
+                client.postMessage({
+                  type: 'SW_CACHE_PROGRESS',
+                  completed: cached,
+                  total: urlsToCache.length
                 });
               });
             })
