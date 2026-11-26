@@ -1,6 +1,6 @@
 export const GlobalSettings = {
     gameName: 'Guappo Junior',
-    version: '0.13-beta',
+    version: '0.14-beta',
     musicEnabled: false,
     updatesEnabled: true,
     wakeLockEnabled: true,

@@ -1,5 +1,5 @@
 // Update this version manually when you deploy a new version
-const APP_VERSION = '0.13-beta';
+const APP_VERSION = '0.14-beta';
 const CACHE_NAME = `guappo-${APP_VERSION}`;
 const urlsToCache = [
   './',
