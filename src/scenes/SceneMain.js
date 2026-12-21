@@ -1159,18 +1159,18 @@ export class SceneMain extends Phaser.Scene {
         const axis = enemy.getAxis();
 
         if (axis === 'H') {
-            // Frame 0 = droite (EAST), Frame 1 = gauche (WEST)
+            // Frame 0 = left (WEST), Frame 1 = right (EAST)
             if (dir === Enum.DIRECTION.WEST) {
-                img.setFrame(1);
-            } else {
                 img.setFrame(0);
+            } else {
+                img.setFrame(1);
             }
         } else if (axis === 'V') {
-            // Frame 0 = monte (NORTH), Frame 1 = descend (SOUTH)
-            if (dir === Enum.DIRECTION.SOUTH) {
-                img.setFrame(1);
-            } else {
+            // Frame 0 = up (NORTH), Frame 1 = down (SOUTH)
+            if (dir === Enum.DIRECTION.NORTH) {
                 img.setFrame(0);
+            } else {
+                img.setFrame(1);
             }
         } else if (axis === 'D') {
             // Frame 0 = NO, Frame 1 = NE, Frame 2 = SE, Frame 3 = SO
