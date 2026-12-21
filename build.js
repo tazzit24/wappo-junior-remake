@@ -10,6 +10,7 @@ const INCLUDED_ITEMS = [
   'assets',
   'lib',
   'src',
+  'docs',
   'favicon.ico',
   'index.html',
   'manifest.json',
