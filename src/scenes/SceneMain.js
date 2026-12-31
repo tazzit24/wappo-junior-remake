@@ -420,7 +420,10 @@ export class SceneMain extends Phaser.Scene {
                 let coords = Utils.getCoords(i);
                 let x = coords.x * this.cellSize; // Relative to container
                 let y = coords.y * this.cellSize; // Relative to container
-                this.gridCells[i].setPosition(x, y).setDisplaySize(this.cellSize, this.cellSize);
+                let img = this.gridCells[i];
+                img.setOrigin(0.5, 0.5);
+                img.setPosition(x + this.cellSize / 2, y + this.cellSize / 2);
+                img.setDisplaySize(this.cellSize, this.cellSize);
             }
         }
         // Update movable pieces (relative to container)
@@ -447,7 +450,7 @@ export class SceneMain extends Phaser.Scene {
                 let coords = Utils.getCoords(enemy.getLocation());
                 let x = coords.x * this.cellSize + enemy.getImg().originX * this.cellSize;
                 let y = coords.y * this.cellSize + enemy.getImg().originY * this.cellSize;
-                enemy.getImg().setPosition(x, y).setDisplaySize(this.cellSize * 0.6, this.cellSize * 0.6);
+                enemy.getImg().setPosition(x, y).setDisplaySize(this.cellSize * 0.75, this.cellSize * 0.75);
             }
         });
         // Update control buttons - just recreate the container with new positions
@@ -808,7 +811,6 @@ export class SceneMain extends Phaser.Scene {
             let cell = this.gameLogic.cells[i];
             let imgKey = cell.isBeeHive() ? 'beehive' : cell.isGap() ? 'gap' : cell.isTrap() ? 'trap' : 'vine';
             let img = this.add.image(x, y, imgKey);
-            img.setOrigin(0, 0);
             img.setDisplaySize(this.cellSize, this.cellSize);
             img.setInteractive();
             
@@ -840,6 +842,15 @@ export class SceneMain extends Phaser.Scene {
             //         ease: 'Sine.easeInOut',
             //     });
             // }
+            if (imgKey === 'trap') {
+                this.tweens.add({
+                    targets: img,
+                    angle: -360,
+                    duration: 20000,
+                    repeat: -1,
+                    ease: 'Linear'
+                });
+            }
         }
     }
 
